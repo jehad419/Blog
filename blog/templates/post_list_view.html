@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}
+    MEDIYO'O | Posts
+{% endblock title %}
+
+{% block content %}
+    <div class="container main-layout">
+
+    <aside class="sidebar">
+        <h3>My Blog</h3>
+        <hr>
+        <br>
+        <h3>CATEGORIES</h3>
+
+        <div class="category-list">
+            <a href="#">All Posts</a>
+            {% for category in categories %}
+                <a href="#">{{category}}</a>
+            {% endfor %}
+        </div>
+        <br>
+        <hr>
+        <br>
+        <h3>STATUS</h3>
+        <div class="category-list">
+            <a href="#">All Status</a>
+            {% for label , value in statuses %}
+                <a name='{{label}}' href="#">{{value}}</a>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <main>
+        <h2>Latest Stories</h2>
+        {% for post in posts %}
+            <div class="blog-card">
+                <span class="blog-category">{{post.category_name}}</span>
+                <a href="{% url 'post_view' post.id %}">
+                    <h2>{{post.title}}</h2>
+                </a>
+                <p>
+                    {{post.content}}
+                </p>
+                <div class="blog-meta">
+                    {{post.author}}  · {{post.created_at}}
+                </div>
+            </div>
+        {% endfor %}
+    </main>
+</div>
+{% endblock content %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% endblock title %}
+
+{% block content %}
+
+<main class="blog-detail">
+
+    <span class="blog-category">{{post.category_name}}</span>
+
+    <h1>{{post.title}}</h1>
+
+    <div class="blog-meta">
+        Written by {{post.author}} · {{post.created_at}}
+    </div>
+
+    <div class="blog-content">
+        <p>
+           {{post.content}}
+        </p>
+    </div>
+
+    <div class="blog-actions">
+
+        <a href="{% url 'post_list_view' %}" class="btn btn-secondary">
+            Back
+        </a>
+
+        <a href="edit_blog.html" class="btn btn-primary">
+            Edit Blog
+        </a>
+
+        <button type="button" class="btn btn-danger">
+            Delete Blog
+        </button>
+
+    </div>
+
+{% endblock content %}
