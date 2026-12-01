@@ -3,6 +3,10 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import AuthenticationForm
+from blog.models import Post
+from django.contrib.auth import get_user_model
+User = get_user_model()
+
 
 class CustomUserCreationForm(UserCreationForm):
 
@@ -44,3 +48,68 @@ class CustomLoginForm(AuthenticationForm):
                 'class': 'form-control',
                 
             })
+from django import forms
+from .models import Post
+
+
+class PostForms(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = ['title', 'content', 'category_name', 'status']
+
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter your blog title',
+            }),
+
+            'content': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Start writing your story...',
+            }),
+
+            'category_name': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+
+            'status': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+        }
+
+        labels = {
+            'title': 'Blog Title',
+            'content': 'Blog Content',
+            'category_name': 'Category',
+            'status': 'Status',
+        }
+
+
+
+class ProfileEditForm(forms.ModelForm):
+
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'username', 'email']
+
+        widgets = {
+            'first_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'First Name'
+            }),
+
+            'last_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Last Name'
+            }),
+
+            'username': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Username'
+            }),
+
+            'email': forms.EmailInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Email Address'
+            }),
+        }

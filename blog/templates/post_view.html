@@ -8,12 +8,12 @@
 
 <main class="blog-detail">
 
-    <span class="blog-category">{{post.category_name}}</span>
+    <span class="blog-category"><i class="fa-solid fa-layer-group"></i> {{post.category_name}}</span>
 
-    <h1>{{post.title}}</h1>
+    <h1><i class="fa-solid fa-book-open"></i> {{post.title}}</h1>
 
     <div class="blog-meta">
-        Written by {{post.author}} · {{post.created_at}}
+        <i class="fa-solid fa-user"></i> {{post.author.first_name}} ·<i class="fa-solid fa-calendar"></i>  {{post.created_at}}
     </div>
 
     <div class="blog-content">
@@ -27,14 +27,17 @@
         <a href="{% url 'post_list_view' %}" class="btn btn-secondary">
             Back
         </a>
+        {% if request.user == post.author %}
+            <a href="{% url 'post_edit' post.id %}" class="btn btn-primary">
+                Edit Blog
+            </a>
 
-        <a href="edit_blog.html" class="btn btn-primary">
-            Edit Blog
-        </a>
-
-        <button type="button" class="btn btn-danger">
-            Delete Blog
-        </button>
+            <form method="POST" action="{% url 'delete_post' post.id%}">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+        {% endif %}
+        
 
     </div>
 

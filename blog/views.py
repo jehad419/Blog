@@ -2,14 +2,41 @@ from django.shortcuts import render,redirect,get_object_or_404
 from blog.models import Post
 from django.http import HttpResponse
 from blog.models import Category , Post 
-from .forms import CustomUserCreationForm
+from .forms import CustomUserCreationForm , PostForms
 from django.contrib.auth import login, logout , authenticate
+from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
+from .forms import ProfileEditForm
+from django.db.models import Q
 
 def post_list_view(request):
     try:
         categories = Category.objects.all()
         statuses = Post.STATUS_CHOICES 
         posts = Post.objects.all()
+        query = request.GET.get('search')
+        if query:
+            posts = posts.filter(
+                Q(title__icontains=query) |
+                Q(content__icontains=query) 
+            )
+
+        category=request.GET.get('category')
+        if category and category.isdigit():
+            posts = posts.filter(category_name_id=category)
+
+        status = request.GET.get('status')
+        if status == 'publised':
+            posts = posts.filter(status='publised')
+
+        elif status == 'draft':
+            if request.user.is_authenticated:
+                posts = posts.filter(
+                    status='draft',
+                    author=request.user
+                )
+            else:
+                return redirect('login')
         return render(request,'post_list_view.html',context={
             'categories':categories,
             'posts':posts,
@@ -24,6 +51,57 @@ def post_view(request,post_id):
         return render(request , 'post_view.html',context={
             'post':post
         })
+    except Exception as e:
+        return HttpResponse(e)
+
+@login_required
+def post_create(request):
+    try:
+        if request.method == "POST":
+            form = PostForms(request.POST)
+            if form.is_valid():
+                post = form.save(commit=False)
+                post.author = request.user
+                post.save()
+                return redirect('post_list_view')
+        else:
+            form = PostForms()
+        return render(request , 'post_create.html',context={
+            'form':form,
+            'button':'Publish Blog'
+
+        })
+    except Exception as e:
+        return HttpResponse(e)
+
+@login_required
+def post_edit(request,post_id):
+    try:
+        post = get_object_or_404(Post,id=post_id,author=request.user)
+        if request.method == "POST":
+            form = PostForms(request.POST,instance=post)
+            if form.is_valid():
+                post = form.save(commit=False)
+                post.author = request.user
+                post.save()
+                return redirect('post_list_view')
+        else:
+            form = PostForms(instance=post)
+        return render(request , 'post_create.html',context={
+            'form':form,
+            'button':'Save Changes'
+        })
+    except Exception as e:
+        return HttpResponse(e)
+
+
+@login_required
+def delete_post(request, post_id):
+    try:
+        post = get_object_or_404(Post, id=post_id,author=request.user)
+        post.delete()
+        return redirect('post_list_view')
+
     except Exception as e:
         return HttpResponse(e)
 
@@ -44,3 +122,58 @@ def register(request):
         })
     except Exception as e:
         return HttpResponse(e)
+    
+
+@login_required
+def my_blogs(request):
+    posts = Post.objects.filter(author=request.user)
+    categories = Category.objects.all()
+    statuses = Post.STATUS_CHOICES 
+    query = request.GET.get('search')
+    if query:
+        posts = posts.filter(
+            Q(title__icontains=query) |
+            Q(content__icontains=query) 
+        )
+
+    category=request.GET.get('category')
+    if category and category.isdigit():
+        posts = posts.filter(category_name_id=category)
+
+    status = request.GET.get('status')
+    if status == 'publised':
+        posts = posts.filter(status='publised')
+
+    elif status == 'draft':
+        if request.user.is_authenticated:
+            posts = posts.filter(
+                status='draft',
+                author=request.user
+            )
+        else:
+            return redirect('login')
+    return render(request,'post_list_view.html',context={
+        'posts':posts,
+        'categories':categories,
+        'statuses':statuses
+    })
+
+@login_required
+def profile_edith(request):
+
+    if request.method == 'POST':
+        form = ProfileEditForm(
+            request.POST,
+            instance=request.user
+        )
+
+        if form.is_valid():
+            form.save()
+            return redirect('post_list_view')
+
+    else:
+        form = ProfileEditForm(instance=request.user)
+
+    return render(request, 'profile_edit.html', {
+        'form': form
+    })
