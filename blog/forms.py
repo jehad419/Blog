@@ -3,7 +3,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import AuthenticationForm
-from blog.models import Post
+from blog.models import Post, Comment
 from django.contrib.auth import get_user_model
 User = get_user_model()
 
@@ -112,4 +112,17 @@ class ProfileEditForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'Email Address'
             }),
+        }
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['body']
+        widgets = {
+            'body': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Write your comment...',
+                'rows': 3,
+            })
         }

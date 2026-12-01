@@ -50,7 +50,21 @@
 
 
 
+<script>
+    function toggleReplyForm(commentId) {
 
+        const form = document.getElementById(
+            `reply-form-${commentId}`
+        );
+
+        if (form.style.display === "none") {
+            form.style.display = "block";
+        } else {
+            form.style.display = "none";
+        }
+
+    }
+</script>
 <footer class="footer">
     <p>Jehad Hasan | All rights reserved.</p>
 </footer>
