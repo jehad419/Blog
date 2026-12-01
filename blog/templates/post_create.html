@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Write Blog
+{% endblock title %}
+
+{% block content %}
+    <div class="form-container" style="max-width:750px;">
+
+        <h1>Write your story.</h1>
+        <p class="form-subtitle">
+            Share your thoughts and ideas with the world.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.title.label_tag }}
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.category_name.label_tag }}
+                {{ form.category_name }}
+                {{ form.category_name.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.content.label_tag }}
+                {{ form.content }}
+                {{ form.content.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.status.label_tag }}
+                {{ form.status }}
+                {{ form.status.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                {{button}}
+            </button>
+
+            <a href="{% url 'post_list_view' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+{% endblock content %}

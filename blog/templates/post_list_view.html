@@ -8,25 +8,28 @@
     <div class="container main-layout">
 
     <aside class="sidebar">
-        <h3>My Blog</h3>
+        <h3><a href='{% url "post_create" %}'><i class="fa-solid fa-pen"></i> WRITE</a></h3>
+        <h3><a href="{% url 'my_blogs' %}"><i class="fa-solid fa-user"></i> MY BLOG</a></h3>
         <hr>
         <br>
-        <h3>CATEGORIES</h3>
+        <h3><i class="fa-solid fa-layer-group"></i> CATEGORIES</h3>
 
         <div class="category-list">
-            <a href="#">All Posts</a>
+            <a href="{% url 'post_list_view' %}">All Posts</a>
             {% for category in categories %}
-                <a href="#">{{category}}</a>
+                <a href="?category={{category.id}}">{{category}}</a>
             {% endfor %}
         </div>
         <br>
         <hr>
         <br>
-        <h3>STATUS</h3>
+        <h3><i class="fa-solid fa-signal"></i> STATUS</h3>
         <div class="category-list">
-            <a href="#">All Status</a>
-            {% for label , value in statuses %}
-                <a name='{{label}}' href="#">{{value}}</a>
+            <a href="?">All Status</a>
+            {% for value , label in statuses %}
+                <a href="?status={{ value }}">
+                    {{ label }}
+                </a>
             {% endfor %}
         </div>
     </aside>
@@ -35,17 +38,32 @@
         <h2>Latest Stories</h2>
         {% for post in posts %}
             <div class="blog-card">
-                <span class="blog-category">{{post.category_name}}</span>
+                <span class="blog-category"><i class="fa-solid fa-layer-group"></i> {{post.category_name}}</span>
                 <a href="{% url 'post_view' post.id %}">
-                    <h2>{{post.title}}</h2>
+                    <h2><i class="fa-solid fa-book-open"></i> {{post.title}}</h2>
                 </a>
                 <p>
-                    {{post.content}}
+                    {{post.content|truncatewords:50}}
                 </p>
                 <div class="blog-meta">
-                    {{post.author}}  · {{post.created_at}}
+                    <i class="fa-solid fa-user"></i> {{post.author.first_name}}  · <i class="fa-solid fa-calendar"></i>{{post.created_at}}
                 </div>
             </div>
+
+        {% empty %}
+
+            {% if request.GET.category %}
+                <p>No Blogs available in this Category</p>
+
+            {% elif request.GET.status %}
+                <p>No Blogs available in this Status</p>
+
+            {% elif request.GET.q %}
+                <p>No Blogs found for "{{ request.GET.q }}".</p>
+
+            {% else %}
+                <p>No Blogs available.</p>
+            {% endif %}
         {% endfor %}
     </main>
 </div>
