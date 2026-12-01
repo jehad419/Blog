@@ -420,3 +420,24 @@ textarea.form-control {
         padding-left: 12px;
     }
 }
+
+
+.reply-form {
+    margin: 15px 0 15px 30px;
+}
+
+.reply-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: vertical;
+}
+
+.reply-btn {
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    font-weight: 600;
+}
