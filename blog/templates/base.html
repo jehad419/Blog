@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            Mediyo'o
+        {% endblock  %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-content">
+        <a href="{% url 'post_list_view' %}" class="logo">MEDIYO'O</a>
+
+        <input type="search" class="search-box"
+               placeholder="Search blogs...">
+
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <a href="#">Profile</a>
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-secondary" type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+            
+        </div>
+    </div>
+</nav>
+
+{% block content %}
+    
+{% endblock content %}
+
+
+
+
+<footer class="footer">
+    <p>Jehad Hasan | All rights reserved.</p>
+</footer>
+
+</body>
+</html>
